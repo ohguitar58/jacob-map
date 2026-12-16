@@ -428,8 +428,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         scale.forEach(el=>{el.style.cssText+=';position:static;justify-self:start;';scaleStack.appendChild(el)});
 
         const oldSiteStyle=lyr_JacobSites_1_labels.getStyle();
-        lyr_JacobSites_1_labels.set('declutter','jacob-labels');
-        lyr_JacobLabels_3.set('declutter','jacob-labels');
+        lyr_JacobSites_1_labels.setDeclutter('jacob-labels');
+        lyr_JacobLabels_3.setDeclutter('jacob-labels');
         lyr_JacobSites_1_labels.setStyle((feature,resolution)=>oldSiteStyle(feature,resolution).map(style=>{
             const text=style.getText();
             if(text){text.setFont('650 '+(phone.matches?17:19)+'px "Jacob KR",sans-serif');text.setStroke(new ol.style.Stroke({color:'#fff',width:4}));}
@@ -441,7 +441,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const style=oldGeoStyle(feature,resolution);
             if(style){
                 const text=style.getText();text.setFont('650 '+(phone.matches?16:18)+'px "Jacob KR",sans-serif');
-                if(phone.matches&&resolution>1100&&String(feature.get('label_text')).includes('Seir/Edom')){text.setOffsetX(55);text.setOffsetY(25);}
+                if(phone.matches&&resolution>1100&&String(feature.get('label_text')).includes('Seir/Edom')){if(innerWidth<366)return null;
+                    text.setOffsetX(80);text.setOffsetY(10);}
             }
             return style;
         });
@@ -474,11 +475,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 if(n>0){segments.push({a,b,n,start:total});total+=n;}
             }
             const count=Math.max(1,Math.floor(total/(resolution*146)));
+            const e=map.getView().calculateExtent(map.getSize());
+            const edge=resolution*24;
             for(let j=0;j<count;j++){
                 const d=total*(j+(leg==='3'?0.69:0.34))/count;
                 const seg=segments.find(s=>s.start+s.n>=d);if(!seg)continue;
                 const {a,b,n,start}=seg,f=(d-start)/n,dx=(b[0]-a[0])/n,dy=(b[1]-a[1])/n;
                 const x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;
+                if(x<e[0]-edge||x>e[2]+edge||y<e[1]-edge||y>e[3]+edge)continue;
                 const tip=[x+dx*6*resolution,y+dy*6*resolution];
                 const back=[x-dx*7*resolution,y-dy*7*resolution];
                 heads.push([[back[0]-dy*6*resolution,back[1]+dx*6*resolution],tip,[back[0]+dy*6*resolution,back[1]-dx*6*resolution]]);
@@ -514,7 +518,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         const goshenButton=document.getElementById('goshen-label');
         const goshenCoord=ol.proj.fromLonLat([31.55,30.62]);
-        map.addOverlay(new ol.Overlay({element:goshenButton,position:goshenCoord,positioning:'center-left',offset:[4,phone.matches?55:21],stopEvent:true}));
+        map.addOverlay(new ol.Overlay({element:goshenButton,position:goshenCoord,positioning:'center-left',offset:[4,phone.matches?55:41],stopEvent:true}));
         function openGoshen(){
             collapsePanels();
             popupContent='<h2>고센 / Goshen</h2><p><strong>추정 지역 / Proposed region</strong></p><p>창세기 46:28-34에서 야곱의 가족이 도착한 지역입니다. 나일강 삼각주 동부로 추정되며, 정확한 지점이나 경계는 확인되지 않았습니다.</p><p>Jacob’s family arrives here in Genesis 46:28–34. Goshen is generally placed in the eastern Nile Delta; its exact location and boundaries are not known.</p>';
