@@ -326,6 +326,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         @media (max-width:650px){
           #map .ol-overlay-container.jacob-popup-overlay{inset:auto 8px 82px!important}
         }
+        @media (max-width:365px){
+          #legend{top:86px}
+          #map .ol-zoom{top:90px}
+          #mapnote{bottom:66px}
+          #map:has(#popup[style*="display: block"]) #mapnote{display:none}
+        }
         </style>
         <title>야곱의 생애 여정 / Jacob's Life Journey</title>
     </head>
