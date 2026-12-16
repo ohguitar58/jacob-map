@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="./resources/ol.css">
+        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+        <link rel="stylesheet" href="./resources/qgis2web.css">
+        <style>
+        html, body {
+            background-color: #ffffff;
+        }
+        .ol-control > * {
+            background-color: #f8f8f8!important;
+            color: #444444!important;
+            border-radius: 0px;
+        }
+        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
+            color: #444444!important;
+        }
+        .search-layer-input-search {
+            background-color: #f8f8f8!important;
+        }
+        .ol-control > *:focus, .ol-control >*:hover {
+            background-color: rgba(248, 248, 248, 0.7)!important;
+        }
+        .ol-control {
+            background-color: rgba(255,255,255,.4) !important;
+            padding: 2px !important;
+        }
+        </style>
+
+        <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        </style>
+
+        <style>
+        /* Readability + legend overrides */
+        #popup-content {
+            font-size: 15px;
+            line-height: 1.35;
+        }
+        #popup-content>ul>li>a {
+            font-size: 15.5px;
+        }
+        #popup-content>table {
+            font-size: 14.5px;
+        }
+        #popup-content th {
+            white-space: nowrap;
+        }
+        #popup-content td ul.desc {
+            list-style-type: disc;
+            padding-left: 1.2em;
+            margin: 0;
+        }
+        #popup-content td ul.desc li {
+            margin-bottom: 0.35em;
+        }
+        .ol-overlay-container {
+            z-index: 1100;
+        }
+        .ol-popup {
+            position: static;
+        }
+        #legend {
+            position: absolute;
+            left: 8px;
+            top: 56px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            border-radius: 8px;
+            padding: 8px 12px;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.35);
+            font-family: sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #172033;
+            max-width: 46vw;
+            max-height: 42vh;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+        #legend .legend-title {
+            font-weight: bold;
+            font-size: 13.5px;
+            margin-bottom: 2px;
+        }
+        #legend .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 2px;
+        }
+        #legend .legend-site {
+            border: 0;
+            padding: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            line-height: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+        #legend .legend-site:hover {
+            text-decoration: underline;
+        }
+        #legend .legend-site:focus-visible {
+            outline: 2px solid #1d4ed8;
+            outline-offset: 2px;
+        }
+        #legend .legend-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            flex: none;
+            box-sizing: border-box;
+        }
+        #legend .legend-dot.confirmed {
+            background: rgba(37,99,235,1.0);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 1px rgba(37,99,235,0.7);
+        }
+        #legend .legend-dot.proposed {
+            background: rgba(191,219,254,1.0);
+            border: 3px dashed rgba(30,64,175,1.0);
+        }
+        #legend .legend-route {
+            width: 22px;
+            height: 0;
+            flex: none;
+            border-top: 3px solid rgba(146,64,14,1.0);
+        }
+        #legend .legend-route.dashed {
+            border-top-style: dashed;
+        }
+        #mapnote {
+            position: absolute;
+            right: 8px;
+            bottom: 36px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            border-radius: 8px;
+            padding: 6px 10px;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.35);
+            font-family: sans-serif;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #172033;
+            max-width: 40vw;
+            box-sizing: border-box;
+        }
+        @media (max-width: 650px) {
+            #legend {
+                font-size: 12px;
+                max-width: 62vw;
+                max-height: 44vh;
+                top: 52px;
+            }
+            #legend .legend-dot {
+                width: 12px;
+                height: 12px;
+            }
+            #popup-content {
+                max-width: 85vw;
+            }
+            #mapnote {
+                font-size: 11px;
+                max-width: 58vw;
+            }
+        }
+        </style>
+        <title>야곱의 생애 여정 / Jacob's Life Journey</title>
+    </head>
+    <body>
+        <div id="map">
+            <div id="popup" class="ol-popup">
+                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+                <div id="popup-content"></div>
+            </div>
+            <div id="legend">
+                <div class="legend-title">야곱의 여정 / Jacob's Journey</div>
+                <div class="legend-item"><span class="legend-route dashed" style="border-top-color: rgba(70,70,170,1.0)"></span><span>① 도피의 길 Flight (창 28장, 대략적 추정 approx.)</span></div>
+                <div class="legend-item"><span class="legend-route" style="border-top-color: rgba(146,64,14,1.0)"></span><span>② 귀향의 길 Return (창 32-35장, 대략적 추정 approx.)</span></div>
+                <div class="legend-item"><span class="legend-route" style="border-top-color: rgba(30,120,70,1.0)"></span><span>③ 애굽 이주 Move to Egypt (창 46장, 대략적 추정 approx.)</span></div>
+                <div class="legend-title" style="margin-top:6px">장소 / Sites</div>
+                <div class="legend-item"><span class="legend-dot confirmed"></span><button type="button" class="legend-site" data-site-name="브엘세바 Beersheba" title="Click to show this site's popup">브엘세바 Beersheba</button></div>
+                <div class="legend-item"><span class="legend-dot confirmed"></span><button type="button" class="legend-site" data-site-name="벧엘 Bethel (베이틴 Beitin)" title="Click to show this site's popup">벧엘 Bethel</button></div>
+                <div class="legend-item"><span class="legend-dot confirmed"></span><button type="button" class="legend-site" data-site-name="하란 Haran" title="Click to show this site's popup">하란 Haran</button></div>
+                <div class="legend-item"><span class="legend-dot proposed"></span><button type="button" class="legend-site" data-site-name="마하나임 Mahanaim (추정 위치 / proposed site)" title="Click to show this site's popup">마하나임 Mahanaim (추정 proposed)</button></div>
+                <div class="legend-item"><span class="legend-dot proposed"></span><button type="button" class="legend-site" data-site-name="브니엘 Peniel (추정 위치 / proposed site)" title="Click to show this site's popup">브니엘 Peniel (추정 proposed)</button></div>
+                <div class="legend-item"><span class="legend-dot proposed"></span><button type="button" class="legend-site" data-site-name="숙곳 Succoth (추정 위치 / proposed site)" title="Click to show this site's popup">숙곳 Succoth (추정 proposed)</button></div>
+                <div class="legend-item"><span class="legend-dot confirmed"></span><button type="button" class="legend-site" data-site-name="세켐 Shechem (텔 발라타 Tell Balata)" title="Click to show this site's popup">세켐 Shechem</button></div>
+                <div class="legend-item"><span class="legend-dot confirmed"></span><button type="button" class="legend-site" data-site-name="에브랏/베들레헴 Ephrath/Bethlehem" title="Click to show this site's popup">에브랏/베들레헴 Ephrath/Bethlehem</button></div>
+                <div class="legend-item"><span class="legend-dot confirmed"></span><button type="button" class="legend-site" data-site-name="마므레/헤브론 Mamre/Hebron" title="Click to show this site's popup">마므레/헤브론 Mamre/Hebron</button></div>
+            </div>
+            <div id="mapnote">
+                세 경로는 모두 대략적인 추정입니다. 마하나임·브니엘은 약 500m 간격의 두 언덕(쌍둥이 텔)으로, 각각 학계의 추정 위치입니다. 고센은 지역 추정입니다.<br />
+                All three routes are approximate. Mahanaim and Peniel are twin tells about 500 m apart, each a distinct scholarly proposal (Finkelstein &amp; Ornan 2024). Goshen is a proposed region.
+            </div>
+        </div>
+        <script src="resources/qgis2web_expressions.js"></script>
+        <script src="./resources/functions.js"></script>
+        <script src="./resources/ol.js"></script>
+        <script src="./resources/ol-layerswitcher.js"></script>
+        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+        <script src="resources/olms.js"></script>
+        <script src="layers/JacobSites_1.js"></script>
+        <script src="styles/JacobSites_1_style.js"></script>
+        <script src="./layers/layers.js" type="text/javascript"></script>
+        <script src="./resources/Autolinker.min.js"></script>
+        <script src="./resources/qgis2web.js"></script>
+        <script>
+        document.getElementById('legend').addEventListener('click', function (event) {
+            var button = event.target.closest('button[data-site-name]');
+            if (!button) {
+                return;
+            }
+            event.preventDefault();
+            event.stopPropagation();
+
+            var siteName = button.getAttribute('data-site-name');
+            var feature = jsonSource_JacobSites_1.getFeatures().find(function (candidate) {
+                return candidate.get('name') === siteName;
+            });
+            if (!feature) {
+                console.error('Could not find map feature for legend entry:', siteName);
+                return;
+            }
+
+            var coordinate = feature.getGeometry().getCoordinates();
+            popupContent = '<ul><li><table><a><b>' +
+                lyr_JacobSites_1.get('popuplayertitle') + '</b></a>' +
+                createPopupField(feature, feature.getKeys(), lyr_JacobSites_1) +
+                '</table></li></ul>';
+            popupCoord = coordinate;
+            map.getView().animate({center: coordinate, duration: 300});
+            updatePopup();
+        });
+        </script>
+    </body>
+</html>
