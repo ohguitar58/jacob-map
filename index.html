@@ -882,12 +882,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             for(const lang of ['ko','en']){
                 const paragraph=document.createElement('p');paragraph.lang=lang;paragraph.textContent=site[lang];fragment.append(paragraph);
             }
-            const [lon,lat]=ol.proj.toLonLat(site.coordinate);
             const link=document.createElement('a');link.className='photo-place';link.target='_blank';link.rel='noopener noreferrer';
-            const mapsUrl=new URL('https://www.google.com/maps/search/');
-            mapsUrl.search=new URLSearchParams({api:'1',query:lat.toFixed(5)+','+lon.toFixed(5)});
-            link.href=mapsUrl.href;
-            link.textContent='추정 지역 지도 / Approximate region map · 세일/에돔 Seir/Edom (Google Maps)';
+            link.href="https://www.google.com/maps/search/?api=1&query=Mount+Seir&query_place_id=ChIJaxBbYBwMARURJNS7vVV4BZQ";
+            link.textContent='세일 산 사진 / Mount Seir photos · Google Maps';
             fragment.append(link);
             const show=()=>{popupContent=fragment.innerHTML;popupCoord=site.coordinate;updatePopup();};
             collapsePanels();
