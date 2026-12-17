@@ -721,7 +721,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if(!popupContent)return;
             const content=document.getElementById('popup-content');
             content.scrollTop=0;
-            if(content.querySelector('.esau-context')){fitIllustratedPopup();return;}
+            const esauContext=content.querySelector('.esau-context');
+            if(esauContext){
+                const art=makePopupIllustration('esau-seir',{
+                    src:'popup-esau-seir.webp',w:1200,h:800,
+                    ko:'에서가 가족과 집안 사람들을 이끌고 세일 산지에 정착합니다.',
+                    en:'Esau settles in the hill country of Seir with his family and the people of his household.',verse:'36:2–8'});
+                esauContext.after(art);
+                fitIllustratedPopup();
+                return;
+            }
             const goshenHeading=content.querySelector('h2');
             if(goshenHeading){
                 const art=makePopupIllustration('goshen');
