@@ -517,22 +517,136 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         });
         document.fonts.ready.then(()=>{lyr_JacobSites_1.changed();lyr_JacobSites_1_labels.changed();lyr_JacobLabels_3.changed();map.render();});
 
+        const popupIllustrations = {
+  "beersheba": {
+    "src": "popup-v3-beersheba.webp",
+    "ko": "야곱이 하란을 향해 네게브의 돌길로 나섭니다.",
+    "en": "Jacob sets out for Haran on a rocky Negev path.",
+    "verse": "28:10",
+    "w": 1000,
+    "h": 667
+  },
+  "bethel": {
+    "src": "popup-v3-bethel.webp",
+    "ko": "새벽에 야곱이 베고 잤던 돌을 세우고 그 위에 기름을 붓습니다.",
+    "en": "At dawn Jacob sets up the stone he slept on and pours oil over it.",
+    "verse": "28:18",
+    "w": 1000,
+    "h": 563
+  },
+  "haran": {
+    "src": "popup-v3-haran.webp",
+    "ko": "야곱이 우물 덮개 돌을 옮기고, 양치기 차림의 라헬이 양 떼를 이끌고 다가옵니다.",
+    "en": "Jacob rolls away the well cover as Rachel approaches with her flock.",
+    "verse": "29:9–10",
+    "w": 1000,
+    "h": 563
+  },
+  "mahanaim": {
+    "src": "popup-v3-mahanaim.webp",
+    "ko": "야곱이 안개 너머로 다가오는 하나님의 사자들을 바라봅니다.",
+    "en": "Jacob watches God’s messengers approach through the haze.",
+    "verse": "32:1–2",
+    "w": 1000,
+    "h": 563
+  },
+  "peniel": {
+    "src": "popup-v3-peniel.webp",
+    "ko": "브니엘 근처(추정)에서 에서와 야곱이 서로 끌어안고 눈물을 흘립니다.",
+    "en": "Esau and Jacob embrace and weep; the exact site near Peniel is unknown.",
+    "verse": "33:4",
+    "w": 1000,
+    "h": 563
+  },
+  "succoth": {
+    "src": "popup-v3-succoth.webp",
+    "ko": "야곱이 가지를 엮어 가축이 머물 우리를 만듭니다.",
+    "en": "Jacob weaves branches to make shelters for his livestock.",
+    "verse": "33:17",
+    "w": 1000,
+    "h": 563
+  },
+  "shechem": {
+    "src": "popup-v3-shechem.webp",
+    "ko": "장막을 친 야곱이 성읍 앞에 돌을 쌓아 제단을 세웁니다.",
+    "en": "Jacob camps outside the city and builds a stone altar.",
+    "verse": "33:18–20",
+    "w": 1000,
+    "h": 563
+  },
+  "bethlehem": {
+    "src": "popup-v3-bethlehem.webp",
+    "ko": "야곱이 슬픔 속에서 라헬의 무덤에 돌기둥을 세웁니다.",
+    "en": "In his grief Jacob sets up a stone pillar at Rachel’s grave.",
+    "verse": "35:19–20",
+    "w": 1000,
+    "h": 563
+  },
+  "hebron": {
+    "src": "popup-v3-hebron.webp",
+    "ko": "돌아온 야곱이 장막 앞에서 아버지 이삭의 손을 잡습니다.",
+    "en": "Jacob returns and takes his father Isaac’s hands at the tent entrance.",
+    "verse": "35:27",
+    "w": 1000,
+    "h": 563
+  },
+  "goshen": {
+    "src": "popup-v3-goshen.webp",
+    "ko": "요셉이 다시 만난 아버지 야곱을 끌어안고 눈물을 흘립니다.",
+    "en": "Joseph embraces his father Jacob and weeps at their reunion.",
+    "verse": "46:28–30",
+    "w": 1000,
+    "h": 563
+  }
+};
+        function makePopupIllustration(key){
+            const art=popupIllustrations[key];
+            if(!art)return null;
+            const figure=document.createElement('figure');
+            figure.className='popup-illustration';
+            figure.style.cssText='margin:8px 0 12px;max-width:440px';
+            const image=document.createElement('img');
+            image.src='./'+art.src;
+            image.alt=art.ko;
+            image.width=art.w;image.height=art.h;
+            image.style.cssText='display:block;width:100%;height:auto;max-height:225px;object-fit:contain;object-position:left center;border-radius:4px';
+            const caption=document.createElement('figcaption');
+            const ko=document.createElement('span');ko.lang='ko';ko.textContent=art.ko+' (창 '+art.verse+', AI 상상도)';
+            const en=document.createElement('span');en.lang='en';en.textContent=art.en+' (Gen '+art.verse+', AI illustration)';
+            caption.append(ko,document.createElement('br'),en);
+            figure.append(image,caption);
+            return figure;
+        }
         function collapsePanels(){if(phone.matches)legendPanel.open=false;notePanel.open=false;}
         const originalUpdatePopup=updatePopup;
         updatePopup=function(){
             if(popupContent)collapsePanels();
             originalUpdatePopup();
             if(!popupContent)return;
-            const firstRow=document.querySelector('#popup-content table tr');
+            const content=document.getElementById('popup-content');
+            content.scrollTop=0;
+            const goshenHeading=content.querySelector('h2');
+            if(goshenHeading){
+                const art=makePopupIllustration('goshen');
+                if(art)goshenHeading.after(art);
+                return;
+            }
+            const firstRow=content.querySelector('table tr');
             const site=pins.find(f=>firstRow?.textContent.trim().endsWith(f.get('name')));
             if(!site)return;
             const key=site.get('cluster_id');
             const heading=firstRow.querySelector('strong');
             if(heading)heading.textContent=siteNumbers[key]+'. '+heading.textContent;
+            let after=firstRow;
+            const figure=makePopupIllustration(key);
+            if(figure){
+                const row=document.createElement('tr');const cell=document.createElement('td');
+                cell.colSpan=2;cell.appendChild(figure);row.appendChild(cell);firstRow.after(row);after=row;
+            }
             if(photoLinks[key]){
                 const a=document.createElement('a');a.className='photo-place';a.href=photoLinks[key].url;a.target='_blank';a.rel='noopener noreferrer';
                 a.textContent=(site.get('proposed_location')==='true'?'추정 지점의 사진 / Photos of proposed site':'장소 사진 / Place photos')+' · '+photoLinks[key].label;
-                const row=document.createElement('tr');const cell=document.createElement('td');cell.colSpan=2;cell.appendChild(a);row.appendChild(cell);firstRow.after(row);
+                const row=document.createElement('tr');const cell=document.createElement('td');cell.colSpan=2;cell.appendChild(a);row.appendChild(cell);after.after(row);
             }
         };
         for(const button of legendPanel.querySelectorAll('button[data-site-name]')){
