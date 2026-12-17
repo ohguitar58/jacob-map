@@ -811,11 +811,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const site=esauSites[name];
             return name==='seir'&&phone.matches&&map.getView().getResolution()>1100?[51,-15]:site.offset;
         }
-        function esauChipCoordinate(name){
+        function esauChipCoordinate(name,rotation=0){
             const site=esauSites[name];
             const resolution=map.getView().getResolution()||1;
-            const offset=chipOffset(name);
-            return [site.coordinate[0]+offset[0]*resolution,site.coordinate[1]-offset[1]*resolution];
+            const [x,y]=chipOffset(name);
+            // Chip offsets are screen pixels; convert them back to the rotated map axes.
+            const c=Math.cos(rotation),s=Math.sin(rotation);
+            return [site.coordinate[0]+(x*c+y*s)*resolution,site.coordinate[1]+(x*s-y*c)*resolution];
         }
         function addEsauRoute(start,end,pattern,arrows){
             const geometry=new ol.geom.LineString([esauChipCoordinate(start),esauChipCoordinate(end)]);
@@ -840,10 +842,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 return [line,arrowOutline,arrowInk];
             });
             esauRouteSource.addFeature(feature);
-            esauRoutes.push({geometry,start,end});
+            esauRoutes.push({geometry,start,end,solid:pattern.length===0});
         }
         function refreshEsauRoutes(){
-            for(const route of esauRoutes)route.geometry.setCoordinates([esauChipCoordinate(route.start),esauChipCoordinate(route.end)]);
+            const rotation=map.getView().getRotation();
+            const hub=esauChipCoordinate('seir',rotation);
+            for(const route of esauRoutes){
+                route.geometry.setCoordinates(route.solid
+                    ? [hub,esauChipCoordinate(route.end,rotation)]
+                    : [esauChipCoordinate(route.start),esauChipCoordinate(route.end)]);
+            }
         }
         const esauSeir=esauSites.seir.coordinate;
         const sharedPeniel=siteCoordinate('peniel');
@@ -851,7 +859,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         addEsauRoute('beersheba','seir',[2,7],[[0.72,1]]);
         addEsauRoute('seir','peniel',[],[[0.44,1],[0.56,-1]]);
         addEsauRoute('seir','hebron',[],[[0.44,1],[0.56,-1]]);
-        map.getView().on('change:resolution',refreshEsauRoutes);
+        map.getView().on(['change:resolution','change:rotation'],refreshEsauRoutes);
         phone.addEventListener('change',refreshEsauRoutes);
         refreshEsauRoutes();
         const esauRouteLayer=new ol.layer.Vector({source:esauRouteSource,interactive:false,title:'에서의 이동 (개략) / Esau’s movements (schematic)'});
@@ -889,7 +897,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const markerOverlay=new ol.Overlay({element:marker,position:site.coordinate,positioning:'center-center',offset:site.offset,stopEvent:true,insertFirst:false});
             map.addOverlay(markerOverlay);
             if(name==='seir'){
-                const placeSeir=()=>markerOverlay.setOffset(phone.matches&&map.getView().getResolution()>1100?[51,-15]:site.offset);
+                const placeSeir=()=>markerOverlay.setOffset(chipOffset(name));
                 placeSeir();map.getView().on('change:resolution',placeSeir);phone.addEventListener('change',placeSeir);
             }
             const legendButton=legendPanel.querySelector('button[data-esau="'+name+'"]');
