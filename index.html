@@ -503,7 +503,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if(style){
                 const text=style.getText();text.setFont('650 '+(phone.matches?16:18)+'px "Jacob KR",sans-serif');
                 if(phone.matches&&resolution>1100&&String(feature.get('label_text')).includes('Seir/Edom')){if(innerWidth<366)return null;
-                    text.setOffsetX(80);text.setOffsetY(10);}
+                    text.setOffsetX(88);text.setOffsetY(29);}
             }
             return style;
         });
@@ -789,7 +789,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             marker.title=contextText(site)+' · '+site.title;
             marker.setAttribute('aria-label',site.id+'. '+contextText(site)+' · '+site.title);
             marker.addEventListener('click',()=>openEsau(site,false));
-            map.addOverlay(new ol.Overlay({element:marker,position:site.coordinate,positioning:'center-center',offset:site.offset,stopEvent:true,insertFirst:false}));
+            const markerOverlay=new ol.Overlay({element:marker,position:site.coordinate,positioning:'center-center',offset:site.offset,stopEvent:true,insertFirst:false});
+            map.addOverlay(markerOverlay);
+            if(name==='seir'){
+                const placeSeir=()=>markerOverlay.setOffset(phone.matches&&map.getView().getResolution()>1100?[51,-15]:site.offset);
+                placeSeir();map.getView().on('change:resolution',placeSeir);phone.addEventListener('change',placeSeir);
+            }
             const legendButton=legendPanel.querySelector('button[data-esau="'+name+'"]');
             legendButton.setAttribute('aria-label',site.id+'. '+legendButton.textContent);
             legendButton.addEventListener('click',()=>openEsau(site,true));
