@@ -13,7 +13,7 @@ function categories_JacobSites_1(feature, value, size, resolution, labelText,
     switch(valueStr) {
         case 'false':
             return [ new ol.style.Style({
-        image: new ol.style.Circle({radius: 8.0 + size,
+        image: new ol.style.Circle({radius: 10.0 + size,
             displacement: [0, 0], stroke: new ol.style.Stroke({color: 'rgba(255,255,255,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 1.71}), fill: new ol.style.Fill({color: 'rgba(37,99,235,1.0)'})}),
         text: textStyle
     })];
@@ -21,7 +21,7 @@ function categories_JacobSites_1(feature, value, size, resolution, labelText,
 
         case 'true':
             return [ new ol.style.Style({
-        image: new ol.style.Circle({radius: 10.0 + size,
+        image: new ol.style.Circle({radius: 12.0 + size,
             displacement: [0, 0], stroke: new ol.style.Stroke({color: 'rgba(30,64,175,1.0)', lineDash: [6, 6], lineCap: 'butt', lineJoin: 'miter', width: 3.04}), fill: new ol.style.Fill({color: 'rgba(191,219,254,1.0)'})}),
         text: textStyle
     })];
