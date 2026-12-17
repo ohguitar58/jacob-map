@@ -359,10 +359,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .esau-marker:hover {background:#7a1b16}
 .esau-marker:focus-visible {outline:3px solid #172033;outline-offset:2px}
 #legend .legend-route.dotted {border-top-style:dotted}
-#legend .legend-route.two-way {width:29px}
+#legend .legend-item + .legend-route-title {margin-top:6px}
 #legend .legend-route.two-way:before, #legend .legend-route.two-way:after {content:'';position:absolute;box-sizing:border-box;top:-5px;width:7px;height:7px;border:solid var(--route-color);transform:rotate(45deg)}
-#legend .legend-route.two-way:before {left:3px;border-width:2px 2px 0 0}
-#legend .legend-route.two-way:after {right:3px;border-width:0 0 2px 2px}
+#legend .legend-route.two-way:before {left:2px;border-width:2px 2px 0 0}
+#legend .legend-route.two-way:after {right:2px;border-width:0 0 2px 2px}
 #popup-content .esau-context {color:#87201a;font-weight:700}
 #popup-content, #popup-content table { font-size: 18px; }
 </style>
@@ -389,14 +389,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
             <details id="legend">
                 <summary>범례 / Legend</summary>
-                <div class="legend-title">야곱의 여정 / Jacob's Journey</div>
+                <div class="legend-title legend-route-title">야곱의 여정 / Jacob’s Journey</div>
                 <div class="legend-item"><span class="legend-route dashed" style="border-top-color:#2254aa;--route-color:#2254aa"></span><span>① 도피의 길 Flight (창 28장, 대략적 추정 approx.)</span></div>
                 <div class="legend-item"><span class="legend-route" style="border-top-color:#00688e;--route-color:#00688e"></span><span>② 귀향의 길 Return (창 32-35장, 대략적 추정 approx.)</span></div>
                 <div class="legend-item"><span class="legend-route" style="border-top-color:#16703b;--route-color:#16703b"></span><span>③ 애굽 이주 Move to Egypt (창 46장, 대략적 추정 approx.)</span></div>
-                <div class="legend-title" style="margin-top:6px">에서의 행보 / Esau's movements</div>
+                <div class="legend-title legend-route-title">에서의 행보 / Esau’s movements</div>
                 <div class="legend-item"><span class="legend-route dotted" style="border-top-color:#b42318;--route-color:#b42318"></span><span>점선 E1 브엘세바 → E2 세일: 이주 시기 미상 / Dotted E1 Beersheba → E2 Seir: migration date unknown</span></div>
-                <div class="legend-item"><span class="legend-route two-way" style="border-top-color:#b42318;--route-color:#b42318"></span><span>실선 E2 세일 ↔ E3 브니엘: 야곱을 만나러 갔다가 돌아옴(창 32:6–7; 33:1–4, 16) / Solid E2 Seir ↔ E3 Peniel: journey to meet Jacob and return (Gen 32:6–7; 33:1–4, 16)</span></div>
-                <div class="legend-item"><span class="legend-route two-way" style="border-top-color:#b42318;--route-color:#b42318"></span><span>실선 E2 세일 ↔ E4 마므레/헤브론: 이삭의 장례와 세일 정착(창 35:27–29; 36:6–8, 경로·시기 미상) / Solid E2 Seir ↔ E4 Mamre/Hebron: Isaac's burial and settlement in Seir (Gen 35:27–29; 36:6–8; route and timing unknown)</span></div>
+                <div class="legend-item"><span class="legend-route two-way" style="border-top-color:#b42318;--route-color:#b42318"></span><span>실선 E2 세일 ↔︎ E3 브니엘: 야곱을 만나러 갔다가 돌아옴(창 32:6–7; 33:1–4, 16) / Solid E2 Seir ↔︎ E3 Peniel: journey to meet Jacob and return (Gen 32:6–7; 33:1–4, 16)</span></div>
+                <div class="legend-item"><span class="legend-route two-way" style="border-top-color:#b42318;--route-color:#b42318"></span><span>실선 E2 세일 ↔︎ E4 마므레/헤브론: 이삭의 장례와 세일 정착(창 35:27–29; 36:6–8, 경로·시기 미상) / Solid E2 Seir ↔︎ E4 Mamre/Hebron: Isaac’s burial and settlement in Seir (Gen 35:27–29; 36:6–8; route and timing unknown)</span></div>
                 <div class="legend-item"><span class="legend-dot esau" aria-hidden="true">E1</span><button class="legend-site" type="button" data-esau="beersheba">브엘세바 / Beersheba → 야곱 1번 지점 팝업 / Jacob #1 site popup</button></div>
                 <div class="legend-item"><span class="legend-dot esau" aria-hidden="true">E2</span><button class="legend-site" type="button" data-esau="seir">세일/에돔 지역 / Seir/Edom region, 에서 팝업 / Esau popup</button></div>
                 <div class="legend-item"><span class="legend-dot esau" aria-hidden="true">E3</span><button class="legend-site" type="button" data-esau="peniel">브니엘 / Peniel → 야곱 5번 지점 팝업 / Jacob #5 site popup</button></div>
