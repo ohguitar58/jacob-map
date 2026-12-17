@@ -617,6 +617,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             figure.append(image,caption);
             return figure;
         }
+        function fitIllustratedPopup(){
+            if(!phone.matches)requestAnimationFrame(()=>{
+                if(popupContent)overlayPopup.panIntoView({margin:24,animation:{duration:200}});
+            });
+        }
         function collapsePanels(){if(phone.matches)legendPanel.open=false;notePanel.open=false;}
         const originalUpdatePopup=updatePopup;
         updatePopup=function(){
@@ -628,7 +633,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const goshenHeading=content.querySelector('h2');
             if(goshenHeading){
                 const art=makePopupIllustration('goshen');
-                if(art)goshenHeading.after(art);
+                if(art){goshenHeading.after(art);fitIllustratedPopup();}
                 return;
             }
             const firstRow=content.querySelector('table tr');
@@ -648,6 +653,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 a.textContent=(site.get('proposed_location')==='true'?'추정 지점의 사진 / Photos of proposed site':'장소 사진 / Place photos')+' · '+photoLinks[key].label;
                 const row=document.createElement('tr');const cell=document.createElement('td');cell.colSpan=2;cell.appendChild(a);row.appendChild(cell);after.after(row);
             }
+            if(figure)fitIllustratedPopup();
         };
         for(const button of legendPanel.querySelectorAll('button[data-site-name]')){
             const feature=pins.find(f=>f.get('name')===button.dataset.siteName);
