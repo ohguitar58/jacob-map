@@ -391,10 +391,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="legend-item"><span class="legend-route dotted" style="border-top-color:#303e86;--route-color:#303e86"></span><span>③ 애굽 이주 Move to Egypt (창 46장, 대략적 추정 approx.)</span></div>
                 <div class="legend-title" style="margin-top:6px">에서의 행보 / Esau's movements</div>
                 <div class="legend-item"><span class="legend-route dashed two-way" style="border-top-color:#b42318;--route-color:#b42318"></span><span>세일 ↔ 얍복강 부근(대략) / Seir ↔ Jabbok area (approx.)</span></div>
-                <div class="legend-item"><span class="legend-route dotted" style="border-top-color:#b42318;--route-color:#b42318"></span><span>가나안 → 세일 이주(개략) / Canaan → Seir move (schematic)</span></div>
+                <div class="legend-item"><span class="legend-route dotted" style="border-top-color:#b42318;--route-color:#b42318"></span><span>점선 화살표 ① (대략) 브엘세바 → 세일: 이주 시기 미상 / Dotted arrow ① (approx.) Beersheba → Seir: migration timing unknown</span></div>
+                <div class="legend-item"><span class="legend-route" style="border-top-color:#b42318;--route-color:#b42318"></span><span>실선 화살표 ② 세일 → 얍복강 부근(추정): 야곱을 만나러 감(창 32:6–7) / Solid arrow ② Seir → Jabbok area (approx.): to meet Jacob (Gen 32:6–7)</span></div>
+                <div class="legend-item"><span class="legend-route" style="border-top-color:#b42318;--route-color:#b42318"></span><span>실선 화살표 ③ 얍복강 부근(추정) → 세일: 화해 후 돌아감(창 33:16) / Solid arrow ③ Jabbok area (approx.) → Seir: return after reconciliation (Gen 33:16)</span></div>
                 <div class="legend-item"><span class="legend-dot esau" aria-hidden="true">E1</span><button class="legend-site" type="button" data-esau="seir">세일/에돔 지역 / Seir/Edom region</button></div>
                 <div class="legend-item"><span class="legend-dot esau" aria-hidden="true">E2</span><button class="legend-site" type="button" data-esau="meeting">얍복강 부근(추정) / Near the Jabbok (approx.)</button></div>
                 <div class="legend-item"><span class="legend-dot esau" aria-hidden="true">E3</span><button class="legend-site" type="button" data-esau="burial">마므레/헤브론 / Mamre/Hebron</button></div>
+                <div class="legend-item"><span class="legend-dot esau" aria-hidden="true">E4</span><button class="legend-site" type="button" data-esau="beersheba">브엘세바 / Beersheba</button></div>
                 <div class="legend-title" style="margin-top:6px">장소 / Sites</div>
                 <p class="legend-help">확대하면 겹치는 번호가 표시됩니다. / Zoom in to see overlapping site numbers.</p>
                 <div class="legend-item"><span class="legend-dot confirmed"></span><button type="button" class="legend-site" data-site-name="브엘세바 Beersheba" title="Click to show this site's popup">브엘세바 Beersheba</button></div>
@@ -412,8 +415,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <summary>지도 참고 / Map notes</summary>
                 세 경로는 모두 대략적인 추정입니다. 마하나임·브니엘은 약 500m 간격의 두 언덕(쌍둥이 텔)으로, 각각 학계의 추정 위치입니다. 고센은 지역 추정입니다.<br />
                 All three routes are approximate. Mahanaim and Peniel are twin tells about 500 m apart, each a distinct scholarly proposal (Finkelstein &amp; Ornan 2024). Goshen is a proposed region.<br />
-                에서의 빨간 선은 개략적인 연결선입니다. 창 36:6–8의 세일 이주는 가나안에서 출발했지만, 정확한 출발 지점이나 이동 경로는 나오지 않습니다. 마므레 부근은 가나안 쪽 기준점입니다.<br />
-                Esau's red lines are schematic. Genesis 36:6–8 records his move from Canaan to Seir without naming an exact starting point or route. The Mamre area is a reference point on the Canaan side.
+                에서의 빨간 선은 이동 경로가 아니라 대략적인 연결선입니다. 브엘세바 → 세일 선은 이주 시기를 알 수 없음을 나타냅니다. 창 32:3에서는 야곱이 돌아올 때 에서가 이미 세일에 살고 있지만, 창 36:6–8은 가나안에서 세일로 옮긴 일을 기록하며 그 시기는 밝히지 않습니다.<br />
+                Esau's red lines are schematic connections, not reconstructed routes. The Beersheba → Seir line marks an undated move: Gen 32:3 places Esau in Seir by Jacob's return, while Gen 36:6–8 records a move from Canaan to Seir without stating when it happened.
             </details>
             <button id="goshen-label" type="button" aria-label="고센 추정 지역 설명 / About the proposed Goshen region">고센 지역 / Goshen<br><small>추정 / Proposed</small></button>
         </div>
@@ -737,7 +740,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             burial:{id:'E3',title:'마므레/헤브론 / Mamre/Hebron',context:'마므레 지역 / Mamre area',
                 coordinate:siteCoordinate('hebron'),offset:[-38,0],
                 ko:'야곱은 마므레(헤브론)에서 아버지 이삭을 만납니다. 이삭이 죽자 에서와 야곱이 함께 아버지를 장사 지냅니다(창 35:27–29). 이 표시는 마므레 지역을 가리키며 매장 지점을 뜻하지 않습니다.',
-                en:'Jacob rejoins his father Isaac at Mamre (Hebron). After Isaac dies, Esau and Jacob bury him together (Gen 35:27–29). The marker points to the Mamre area, not to the grave itself.'}
+                en:'Jacob rejoins his father Isaac at Mamre (Hebron). After Isaac dies, Esau and Jacob bury him together (Gen 35:27–29). The marker points to the Mamre area, not to the grave itself.'},
+            beersheba:{id:'E4',title:'브엘세바 / Beersheba',context:'야곱이 떠날 때의 위치 / Where Esau was when Jacob fled',
+                coordinate:siteCoordinate('beersheba'),offset:[42,0],
+                ko:'야곱이 떠날 때 에서는 브엘세바에 있는 아버지 이삭의 집에서 살고 있었습니다(창 27–28장). 야곱이 돌아올 때에는 에서가 이미 세일에 살고 있었습니다(창 32:3). 창 36:6–8은 에서가 가나안에서 세일로 옮겼다고 기록하지만 그 이주의 시기는 밝히지 않아, 두 본문 사이의 시간 순서에는 긴장이 있습니다.',
+                en:'When Jacob fled, Esau was living at Beersheba in his father Isaac’s household (Gen 27–28). By Jacob’s return, Esau was already living in Seir (Gen 32:3). Genesis 36:6–8 records Esau moving from Canaan to Seir but does not state when, leaving a tension in the chronology.'}
         };
         // Schematic connections only, not a reconstruction of the path on the ground.
         const esauRouteColor='#b42318';
@@ -765,8 +772,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             });
             esauRouteSource.addFeature(feature);
         }
-        addEsauRoute([esauSites.seir.coordinate,ol.proj.fromLonLat([35.88,31.31]),esauSites.meeting.coordinate],[10,7],[[0.31,1],[0.70,-1]]);
-        addEsauRoute([esauSites.burial.coordinate,esauSites.seir.coordinate],[2,7],[[0.54,1]]);
+        addEsauRoute([esauSites.seir.coordinate,ol.proj.fromLonLat([35.95,31.30]),esauSites.meeting.coordinate],[],[[0.55,1]]);
+        addEsauRoute([esauSites.meeting.coordinate,ol.proj.fromLonLat([35.05,31.20]),esauSites.seir.coordinate],[],[[0.55,1]]);
+        addEsauRoute([esauSites.beersheba.coordinate,ol.proj.fromLonLat([35.20,30.78]),esauSites.seir.coordinate],[2,7],[[0.55,1]]);
         const esauRouteLayer=new ol.layer.Vector({source:esauRouteSource,interactive:false,title:'에서의 이동 (개략) / Esau’s movements (schematic)'});
         map.getLayers().insertAt(map.getLayers().getArray().indexOf(lyr_JacobSites_1),esauRouteLayer);
         function openEsau(site,fromLegend){
