@@ -352,6 +352,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #legend .legend-help { font-size: 18px; }
 #popup-content, #popup-content table { font-size: 18px; }
 </style>
+        <style>
+            #popup-content .popup-image-zoom {display:block;width:100%;border:0;padding:0;background:transparent;text-align:left;cursor:zoom-in}
+            #popup-content .popup-image-zoom:focus-visible {outline:3px solid #174896;outline-offset:2px}
+            #popup-image-view {box-sizing:border-box;width:max-content;max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:12px;margin:auto;overflow:auto;border:0;border-radius:12px;background:#fff;color:#17212b;box-shadow:0 12px 40px #0007;font:1rem/1.42 system-ui,sans-serif}
+            #popup-image-view::backdrop {background:#06101ddb}
+            #popup-image-view header {display:flex;justify-content:flex-end;margin-bottom:8px}
+            #popup-image-view button {min-height:44px;padding:6px 12px;border:1px solid #cad3db;border-radius:6px;background:#f6f8fa;color:inherit;font:inherit;cursor:pointer}
+            #popup-image-view img {display:block;width:auto;height:auto;max-width:100%;max-height:70dvh;margin:0 auto;border-radius:4px}
+            #popup-image-view p {max-width:70ch;margin:10px auto 0}
+            #popup-image-view p span {display:block}
+            #popup-image-view p span + span {margin-top:4px}
+        </style>
         <title>야곱의 생애 여정 / Jacob's Life Journey</title>
     </head>
     <body>
@@ -386,6 +398,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </details>
             <button id="goshen-label" type="button" aria-label="고센 추정 지역 설명 / About the proposed Goshen region">고센 지역 / Goshen<br><small>추정 / Proposed</small></button>
         </div>
+        <dialog id="popup-image-view" aria-label="팝업 그림 크게 보기 / View illustration" aria-describedby="popup-image-caption">
+            <header><button type="button" autofocus>닫기 / Close</button></header>
+            <img alt="">
+            <p id="popup-image-caption"><span lang="ko"></span><span lang="en"></span></p>
+        </dialog>
         <script src="resources/qgis2web_expressions.js"></script>
         <script src="./resources/functions.js"></script>
         <script src="./resources/ol.js"></script>
@@ -520,9 +537,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const popupIllustrations = {
   "beersheba": {
     "src": "popup-v3-beersheba.webp",
-    "ko": "야곱이 하란을 향해 네게브의 돌길로 나섭니다.",
-    "en": "Jacob sets out for Haran on a rocky Negev path.",
-    "verse": "28:10",
+    "ko": "에서인 척해 아버지 이삭에게서 축복을 받은 야곱은, 에서가 자신을 죽이려 하자 브엘세바를 떠나 하란으로 향합니다.",
+    "en": "Jacob deceives his father Isaac into giving him Esau’s blessing. When Esau plans to kill him, Jacob leaves Beersheba for Haran.",
+    "verse": "27:18–29, 41–45; 28:5, 10",
     "w": 1000,
     "h": 667
   },
@@ -599,6 +616,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     "h": 563
   }
 };
+        const popupImageView=document.getElementById('popup-image-view');
+        const popupImageFull=popupImageView.querySelector('img');
+        const popupImageCaption=popupImageView.querySelector('p');
+        popupImageView.querySelector('button').addEventListener('click',()=>popupImageView.close());
+        popupImageView.addEventListener('click',event=>{
+            if(event.target!==popupImageView)return;
+            const rect=popupImageView.getBoundingClientRect();
+            if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)popupImageView.close();
+        });
+        popupImageView.addEventListener('close',()=>popupImageFull.removeAttribute('src'));
         function makePopupIllustration(key){
             const art=popupIllustrations[key];
             if(!art)return null;
@@ -614,7 +641,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const ko=document.createElement('span');ko.lang='ko';ko.textContent=art.ko+' (창 '+art.verse+', AI 상상도)';
             const en=document.createElement('span');en.lang='en';en.textContent=art.en+' (Gen '+art.verse+', AI illustration)';
             caption.append(ko,document.createElement('br'),en);
-            figure.append(image,caption);
+            const zoom=document.createElement('button');
+            zoom.type='button';zoom.className='popup-image-zoom';
+            zoom.setAttribute('aria-label','그림 크게 보기 / Enlarge illustration');
+            zoom.setAttribute('aria-haspopup','dialog');
+            zoom.append(image);
+            zoom.addEventListener('click',()=>{
+                popupImageFull.src=image.src;popupImageFull.alt=art.ko;
+                popupImageCaption.children[0].textContent=ko.textContent;
+                popupImageCaption.children[1].textContent=en.textContent;
+                popupImageView.showModal();
+            });
+            figure.append(zoom,caption);
             return figure;
         }
         function fitIllustratedPopup(){
