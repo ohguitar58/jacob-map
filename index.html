@@ -350,6 +350,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #legend { font-size: 18px; }
 #legend .legend-title, #legend summary { font-size: 18px; }
 #legend .legend-help { font-size: 18px; }
+#legend .legend-dot.esau, .esau-marker {
+    display:grid;place-items:center;box-sizing:border-box;border:2px solid #fff;
+    border-radius:8px;background:#9f221b;color:#fff;box-shadow:0 0 0 1px #7d1b15,0 2px 4px #0005;
+    font:700 15px/1 system-ui,sans-serif;
+}
+.esau-marker {width:34px;height:34px;padding:0;cursor:pointer}
+.esau-marker:hover {background:#7a1b16}
+.esau-marker:focus-visible {outline:3px solid #172033;outline-offset:2px}
+#legend .legend-route.dotted {border-top-style:dotted}
+#legend .legend-route.two-way:before {content:'';position:absolute;left:0;top:-7px;width:8px;height:8px;border:solid var(--route-color);border-width:0 0 2px 2px;transform:rotate(45deg)}
+#popup-content .esau-context {color:#87201a;font-weight:700}
 #popup-content, #popup-content table { font-size: 18px; }
 </style>
         <style>
@@ -375,9 +386,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <details id="legend">
                 <summary>범례 / Legend</summary>
                 <div class="legend-title">야곱의 여정 / Jacob's Journey</div>
-                <div class="legend-item"><span class="legend-route dashed" style="border-top-color:rgba(70,70,170,1.0);--route-color:rgba(70,70,170,1.0)"></span><span>① 도피의 길 Flight (창 28장, 대략적 추정 approx.)</span></div>
-                <div class="legend-item"><span class="legend-route" style="border-top-color:rgba(146,64,14,1.0);--route-color:rgba(146,64,14,1.0)"></span><span>② 귀향의 길 Return (창 32-35장, 대략적 추정 approx.)</span></div>
-                <div class="legend-item"><span class="legend-route" style="border-top-color:rgba(30,120,70,1.0);--route-color:rgba(30,120,70,1.0)"></span><span>③ 애굽 이주 Move to Egypt (창 46장, 대략적 추정 approx.)</span></div>
+                <div class="legend-item"><span class="legend-route dashed" style="border-top-color:#2254aa;--route-color:#2254aa"></span><span>① 도피의 길 Flight (창 28장, 대략적 추정 approx.)</span></div>
+                <div class="legend-item"><span class="legend-route" style="border-top-color:#00688e;--route-color:#00688e"></span><span>② 귀향의 길 Return (창 32-35장, 대략적 추정 approx.)</span></div>
+                <div class="legend-item"><span class="legend-route dotted" style="border-top-color:#303e86;--route-color:#303e86"></span><span>③ 애굽 이주 Move to Egypt (창 46장, 대략적 추정 approx.)</span></div>
+                <div class="legend-title" style="margin-top:6px">에서의 행보 / Esau's movements</div>
+                <div class="legend-item"><span class="legend-route dashed two-way" style="border-top-color:#b42318;--route-color:#b42318"></span><span>세일 ↔ 얍복강 부근(대략) / Seir ↔ Jabbok area (approx.)</span></div>
+                <div class="legend-item"><span class="legend-route dotted" style="border-top-color:#b42318;--route-color:#b42318"></span><span>가나안 → 세일 이주(개략) / Canaan → Seir move (schematic)</span></div>
+                <div class="legend-item"><span class="legend-dot esau" aria-hidden="true">E1</span><button class="legend-site" type="button" data-esau="seir">세일/에돔 지역 / Seir/Edom region</button></div>
+                <div class="legend-item"><span class="legend-dot esau" aria-hidden="true">E2</span><button class="legend-site" type="button" data-esau="meeting">얍복강 부근(추정) / Near the Jabbok (approx.)</button></div>
+                <div class="legend-item"><span class="legend-dot esau" aria-hidden="true">E3</span><button class="legend-site" type="button" data-esau="burial">마므레/헤브론 / Mamre/Hebron</button></div>
                 <div class="legend-title" style="margin-top:6px">장소 / Sites</div>
                 <p class="legend-help">확대하면 겹치는 번호가 표시됩니다. / Zoom in to see overlapping site numbers.</p>
                 <div class="legend-item"><span class="legend-dot confirmed"></span><button type="button" class="legend-site" data-site-name="브엘세바 Beersheba" title="Click to show this site's popup">브엘세바 Beersheba</button></div>
@@ -394,7 +411,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <details id="mapnote">
                 <summary>지도 참고 / Map notes</summary>
                 세 경로는 모두 대략적인 추정입니다. 마하나임·브니엘은 약 500m 간격의 두 언덕(쌍둥이 텔)으로, 각각 학계의 추정 위치입니다. 고센은 지역 추정입니다.<br />
-                All three routes are approximate. Mahanaim and Peniel are twin tells about 500 m apart, each a distinct scholarly proposal (Finkelstein &amp; Ornan 2024). Goshen is a proposed region.
+                All three routes are approximate. Mahanaim and Peniel are twin tells about 500 m apart, each a distinct scholarly proposal (Finkelstein &amp; Ornan 2024). Goshen is a proposed region.<br />
+                에서의 빨간 선은 개략적인 연결선입니다. 창 36:6–8의 세일 이주는 가나안에서 출발했지만, 정확한 출발 지점이나 이동 경로는 나오지 않습니다. 마므레 부근은 가나안 쪽 기준점입니다.<br />
+                Esau's red lines are schematic. Genesis 36:6–8 records his move from Canaan to Seir without naming an exact starting point or route. The Mamre area is a reference point on the Canaan side.
             </details>
             <button id="goshen-label" type="button" aria-label="고센 추정 지역 설명 / About the proposed Goshen region">고센 지역 / Goshen<br><small>추정 / Proposed</small></button>
         </div>
@@ -511,6 +530,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         lyr_JacobRoute_2.setStyle((feature,resolution)=>{
             const root=oldRouteStyle(feature,resolution),pts=feature.getGeometry().getCoordinates();
             const leg=feature.get('leg'),heads=[];
+            root.getStroke().setColor(leg==='1'?'#2254aa':leg==='3'?'#303e86':'#00688e');
+            if(leg==='3')root.getStroke().setLineDash([2,7]);
             let total=0;const segments=[];
             for(let i=1;i<pts.length;i++){
                 const a=pts[i-1],b=pts[i],n=Math.hypot(b[0]-a[0],b[1]-a[1]);
@@ -569,25 +590,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   },
   "peniel": {
     "src": "popup-v3-peniel.webp",
-    "ko": "한때 야곱을 죽이려 했던 에서가 400명을 거느리고 온다는 소식에 야곱은 두려워합니다. 밤새 씨름한 뒤 형을 만나자, 에서는 달려와 야곱을 끌어안습니다. 두 형제는 함께 울며 화해합니다. 정확한 만남의 장소는 알려져 있지 않습니다.",
-    "en": "Esau once planned to kill Jacob. When Jacob hears that Esau is coming with 400 men, he is afraid. After Jacob wrestles through the night, Esau runs to embrace him. The brothers weep together and reconcile. The exact meeting place is unknown.",
-    "verse": "27:41; 32:6–12, 24–30; 33:1–4",
+    "ko": "야곱은 세일 땅, 곧 에돔에 있는 에서에게 사자들을 보냅니다. 한때 자신을 죽이려 했던 에서가 400명을 거느리고 온다는 소식에 야곱은 두려워합니다. 밤새 씨름한 뒤 형을 만나자, 에서는 달려와 야곱을 끌어안습니다. 두 형제는 함께 울며 화해합니다. 정확한 만남의 장소는 알려져 있지 않습니다.",
+    "en": "Jacob sends messengers to Esau in Seir, in the country of Edom. When he hears that Esau, who once planned to kill him, is coming with 400 men, Jacob is afraid. After Jacob wrestles through the night, Esau runs to embrace him. The brothers weep together and reconcile. The exact meeting place is unknown.",
+    "verse": "27:41; 32:3–12, 24–30; 33:1–4",
     "w": 1000,
     "h": 563
   },
   "succoth": {
     "src": "popup-v3-succoth.webp",
-    "ko": "야곱이 가지를 엮어 가축이 머물 우리를 만듭니다.",
-    "en": "Jacob weaves branches to make shelters for his livestock.",
-    "verse": "33:17",
+    "ko": "화해한 그날 에서는 세일로 돌아가고, 야곱은 숙곳으로 갑니다. 야곱은 집을 짓고 가축을 위해 우리를 만듭니다. 그래서 그곳을 숙곳('초막들')이라 부릅니다. 야곱은 밧단아람에서 돌아오는 길에 가나안 땅 세켐에 무사히 도착합니다. 본문은 왜 숙곳에서 세켐으로 갔는지 밝히지 않습니다. 약속의 땅으로 돌아가는 여정을 이어 갔다고 볼 수는 있지만, 이는 추정입니다.",
+    "en": "On the day they reconcile, Esau returns to Seir while Jacob goes to Succoth. Jacob builds a house and makes shelters for his livestock, so the place is called Succoth ('booths'). On his way back from Paddan-aram, Jacob arrives safely at Shechem in Canaan. Genesis does not say why he left Succoth for Shechem. He may simply have been continuing his return to the promised land.",
+    "verse": "33:16–18",
     "w": 1000,
     "h": 563
   },
   "shechem": {
     "src": "popup-v3-shechem.webp",
-    "ko": "야곱은 세켐에 무사히 도착해 장막을 친 땅을 사고, 제단을 세워 엘엘로헤이스라엘(‘하나님, 이스라엘의 하나님’)이라 부릅니다. 무사히 돌아온 데 감사하고 조상들의 하나님을 자신의 하나님으로 고백하는 장면으로 읽을 수 있습니다.",
-    "en": "Jacob arrives safely in Shechem, buys the land where he has pitched his tent, and builds an altar he calls El-Elohe-Israel (‘God, the God of Israel’). The altar can be read as thanks for his safe return and an acknowledgment of his ancestors’ God as his own.",
-    "verse": "33:18–20",
+    "ko": "야곱은 세켐에 무사히 도착해 장막을 친 땅을 사고, 제단을 세워 엘엘로헤이스라엘('하나님, 이스라엘의 하나님')이라 부릅니다. 무사히 돌아온 데 감사하고 조상들의 하나님을 자신의 하나님으로 고백하는 장면으로 읽을 수 있습니다. 딸 디나가 성폭행을 당한 뒤, 시므온과 레위가 세켐의 남자들을 죽이고 야곱의 아들들이 성읍을 약탈합니다. 야곱은 가나안 사람과 브리스 사람의 보복을 두려워합니다. 하나님이 더 높은 곳인 벧엘로 '올라가' 거기 살라고 하시자, 야곱은 온 집안에 이방 신상들을 버리게 하고 떠납니다. 하나님이 주변 성읍에 두려움을 주셔서 아무도 그들을 뒤쫓지 않습니다.",
+    "en": "Jacob arrives safely in Shechem, buys the land where he has pitched his tent, and builds an altar he calls El-Elohe-Israel ('God, the God of Israel'). The altar can be read as thanks for his safe return and an acknowledgment of his ancestors' God as his own. After Dinah is raped, Simeon and Levi kill the men of Shechem, and Jacob's sons plunder the city. Jacob fears retaliation from the Canaanites and Perizzites. God tells him to 'go up' to Bethel, which is higher than Shechem, and settle there. Jacob has his household give up their foreign gods before leaving. God strikes the surrounding cities with terror, and no one pursues them.",
+    "verse": "33:18–20; 34:1–2, 25–30; 35:1–5",
     "w": 1000,
     "h": 563
   },
@@ -601,9 +622,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   },
   "hebron": {
     "src": "popup-v3-hebron.webp",
-    "ko": "야곱은 이삭이 살던 브엘세바에서 떠났지만, 돌아와서는 가족 묘지 막벨라 근처 마므레(헤브론)에서 아버지를 만납니다. 이삭이 언제 옮겼는지는 본문에 없습니다. 리브가는 야곱을 떠나보낸 뒤 재회 장면에 나오지 않고, 훗날 막벨라에 묻혔다고만 전해집니다. 야곱이 돌아오기 전에 세상을 떠났을 수 있지만, 그 시기는 알 수 없습니다.",
-    "en": "Jacob leaves Beersheba, where Isaac had lived, but finds his father at Mamre (Hebron), near the family burial cave at Machpelah. Genesis does not say when Isaac moved. Rebekah sends Jacob away and is not mentioned at the reunion. We later learn that she was buried at Machpelah. She may have died before Jacob returned, but the timing is unknown.",
-    "verse": "26:23–25; 27:42–46; 28:1–10; 35:27; 49:29–31",
+    "ko": "야곱은 이삭이 살던 브엘세바에서 떠났지만, 돌아와서는 가족 묘지 막벨라 근처 마므레(헤브론)에서 아버지를 만납니다. 이삭이 언제 옮겼는지는 본문에 없습니다. 리브가는 야곱을 떠나보낸 뒤 재회 장면에 나오지 않고, 훗날 막벨라에 묻혔다고만 전해집니다. 야곱이 돌아오기 전에 세상을 떠났을 수 있지만, 그 시기는 알 수 없습니다. 이삭이 죽자 에서와 야곱이 함께 아버지를 장사 지냅니다. 창세기 36장에는 두 형제의 소유와 가축이 너무 많아 함께 살 수 없었고, 에서가 야곱을 떠나 세일 산지에 자리 잡았다고 나옵니다.",
+    "en": "Jacob leaves Beersheba, where Isaac had lived, but finds his father at Mamre (Hebron), near the family burial cave at Machpelah. Genesis does not say when Isaac moved. Rebekah sends Jacob away and is not mentioned at the reunion. We later learn that she was buried at Machpelah. She may have died before Jacob returned, but the timing is unknown. When Isaac dies, Esau and Jacob bury their father together. Genesis 36 records that the brothers had too many possessions and livestock to live together, so Esau moved away from Jacob and settled in the hill country of Seir.",
+    "verse": "26:23–25; 27:42–46; 28:1–10; 35:27–29; 36:6–8; 49:29–31",
     "w": 1000,
     "h": 563
   },
@@ -668,6 +689,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if(!popupContent)return;
             const content=document.getElementById('popup-content');
             content.scrollTop=0;
+            if(content.querySelector('.esau-context')){fitIllustratedPopup();return;}
             const goshenHeading=content.querySelector('h2');
             if(goshenHeading){
                 const art=makePopupIllustration('goshen');
@@ -699,6 +721,79 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             button.setAttribute('aria-label',n+'. '+button.textContent);
             button.previousElementSibling.textContent=n;
         }
+        // Use one regional marker for all three events at Seir. Offsets keep
+        // the two shared locations independently clickable without moving Jacob's pins.
+        const siteCoordinate=key=>pins.find(f=>f.get('cluster_id')===key).getGeometry().getCoordinates();
+        const seirRegion=jsonSource_JacobLabels_3.getFeatures().find(f=>f.get('label_text').includes('Seir/Edom'));
+        const esauSites={
+            seir:{id:'E1',title:'세일/에돔 / Seir/Edom',context:'지역 표시, 정확한 지점은 모름 / Regional marker, exact sites unknown',
+                coordinate:seirRegion.getGeometry().getCoordinates(),offset:[-32,0],
+                ko:'야곱은 세일 땅 곧 에돔에 있는 에서에게 사자들을 보냅니다(창 32:3). 두 형제가 화해한 날 에서는 세일로 돌아갑니다(33:16). 창세기 36장에는 소유와 가축이 너무 많아 함께 살 수 없었고, 에서가 야곱을 떠나 세일 산지에 정착했다고 나옵니다(36:6–8).',
+                en:'Jacob sends messengers to Esau in Seir, in the country of Edom (Gen 32:3). Esau returns to Seir the day the brothers reconcile (33:16). Genesis 36 records that their possessions and livestock were too great for them to live together, so Esau left Jacob and settled in the hill country of Seir (36:6–8).'},
+            meeting:{id:'E2',title:'얍복강 부근 / Near the Jabbok',context:'만남의 장소는 추정 / Exact meeting site unknown',
+                coordinate:siteCoordinate('peniel'),offset:[0,-38],
+                ko:'에서가 400명을 거느리고 야곱을 만나러 옵니다. 두 형제는 서로 끌어안고 울며 화해합니다(창 32:6; 33:1–4). 성경은 정확한 만남의 장소를 밝히지 않아 브니엘의 추정 위치 근처에 표시했습니다.',
+                en:'Esau comes to meet Jacob with 400 men. The brothers embrace, weep, and reconcile (Gen 32:6; 33:1–4). Genesis does not name the meeting place, so the marker is near the proposed site of Peniel.'},
+            burial:{id:'E3',title:'마므레/헤브론 / Mamre/Hebron',context:'마므레 지역 / Mamre area',
+                coordinate:siteCoordinate('hebron'),offset:[-38,0],
+                ko:'야곱은 마므레(헤브론)에서 아버지 이삭을 만납니다. 이삭이 죽자 에서와 야곱이 함께 아버지를 장사 지냅니다(창 35:27–29). 이 표시는 마므레 지역을 가리키며 매장 지점을 뜻하지 않습니다.',
+                en:'Jacob rejoins his father Isaac at Mamre (Hebron). After Isaac dies, Esau and Jacob bury him together (Gen 35:27–29). The marker points to the Mamre area, not to the grave itself.'}
+        };
+        // Schematic connections only, not a reconstruction of the path on the ground.
+        const esauRouteColor='#b42318';
+        const esauRouteSource=new ol.source.Vector();
+        function addEsauRoute(coordinates,pattern,arrows){
+            const geometry=new ol.geom.LineString(coordinates);
+            const feature=new ol.Feature(geometry);
+            const line=new ol.style.Style({stroke:new ol.style.Stroke({color:esauRouteColor,width:3.5,lineDash:pattern,lineCap:'round'})});
+            const arrowOutline=new ol.style.Style({zIndex:1,stroke:new ol.style.Stroke({color:'#fff',width:6,lineCap:'round',lineJoin:'round'})});
+            const arrowInk=new ol.style.Style({zIndex:2,stroke:new ol.style.Stroke({color:esauRouteColor,width:3.5,lineCap:'round',lineJoin:'round'})});
+            feature.setStyle((_,resolution)=>{
+                const heads=arrows.map(([fraction,direction])=>{
+                    const [x,y]=geometry.getCoordinateAt(fraction);
+                    const [ax,ay]=geometry.getCoordinateAt(fraction-0.001);
+                    const [bx,by]=geometry.getCoordinateAt(fraction+0.001);
+                    const length=Math.hypot(bx-ax,by-ay);
+                    const dx=(bx-ax)/length*direction,dy=(by-ay)/length*direction;
+                    const tip=[x+dx*7*resolution,y+dy*7*resolution];
+                    const back=[x-dx*7*resolution,y-dy*7*resolution];
+                    return [[back[0]-dy*6*resolution,back[1]+dx*6*resolution],tip,[back[0]+dy*6*resolution,back[1]-dx*6*resolution]];
+                });
+                const arrowGeometry=new ol.geom.MultiLineString(heads);
+                arrowOutline.setGeometry(arrowGeometry);arrowInk.setGeometry(arrowGeometry);
+                return [line,arrowOutline,arrowInk];
+            });
+            esauRouteSource.addFeature(feature);
+        }
+        addEsauRoute([esauSites.seir.coordinate,ol.proj.fromLonLat([35.88,31.31]),esauSites.meeting.coordinate],[10,7],[[0.31,1],[0.70,-1]]);
+        addEsauRoute([esauSites.burial.coordinate,esauSites.seir.coordinate],[2,7],[[0.54,1]]);
+        const esauRouteLayer=new ol.layer.Vector({source:esauRouteSource,interactive:false,title:'에서의 이동 (개략) / Esau’s movements (schematic)'});
+        map.getLayers().insertAt(map.getLayers().getArray().indexOf(lyr_JacobSites_1),esauRouteLayer);
+        function openEsau(site,fromLegend){
+            const fragment=document.createElement('div');
+            const heading=document.createElement('h2');heading.textContent=site.id+'. '+site.title;
+            const context=document.createElement('p');context.className='esau-context';context.textContent=contextText(site);
+            fragment.append(heading,context);
+            for(const lang of ['ko','en']){
+                const paragraph=document.createElement('p');paragraph.lang=lang;paragraph.textContent=site[lang];fragment.append(paragraph);
+            }
+            const show=()=>{popupContent=fragment.innerHTML;popupCoord=site.coordinate;updatePopup();};
+            collapsePanels();
+            if(fromLegend)map.getView().animate({center:site.coordinate,duration:250},completed=>{if(completed)show();});
+            else show();
+        }
+        function contextText(site){return '에서 / Esau · '+site.context;}
+        for(const [name,site] of Object.entries(esauSites)){
+            const marker=document.createElement('button');
+            marker.type='button';marker.className='esau-marker';marker.textContent=site.id;
+            marker.title=contextText(site)+' · '+site.title;
+            marker.setAttribute('aria-label',site.id+'. '+contextText(site)+' · '+site.title);
+            marker.addEventListener('click',()=>openEsau(site,false));
+            map.addOverlay(new ol.Overlay({element:marker,position:site.coordinate,positioning:'center-center',offset:site.offset,stopEvent:true,insertFirst:false}));
+            const legendButton=legendPanel.querySelector('button[data-esau="'+name+'"]');
+            legendButton.setAttribute('aria-label',site.id+'. '+legendButton.textContent);
+            legendButton.addEventListener('click',()=>openEsau(site,true));
+        }
         const goshenButton=document.getElementById('goshen-label');
         const goshenCoord=ol.proj.fromLonLat([31.55,30.62]);
         map.addOverlay(new ol.Overlay({element:goshenButton,position:goshenCoord,positioning:'center-left',offset:[4,phone.matches?55:41],stopEvent:true}));
@@ -715,4 +810,3 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </script>
     </body>
 </html>
-
