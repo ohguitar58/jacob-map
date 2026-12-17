@@ -365,7 +365,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </style>
         <style>
             #popup-content .popup-image-zoom {display:block;width:100%;border:0;padding:0;background:transparent;text-align:left;cursor:zoom-in}
-            #popup-content .mamre-illustrations {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px}
+            #popup-content .mamre-illustrations, #popup-content .beersheba-illustrations {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px}
             #popup-content .popup-image-zoom:focus-visible {outline:3px solid #174896;outline-offset:2px}
             #popup-image-view {box-sizing:border-box;width:max-content;max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:12px;margin:auto;overflow:auto;border:0;border-radius:12px;background:#fff;color:#17212b;box-shadow:0 12px 40px #0007;font:1rem/1.42 'Jacob KR',system-ui,sans-serif}
             #popup-image-view::backdrop {background:#06101ddb}
@@ -678,6 +678,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             figure.append(zoom,caption);
             return figure;
         }
+        function makeBeershebaIllustrations(){
+            const original=popupIllustrations.beersheba;
+            const container=document.createElement('div');
+            const gallery=document.createElement('div');
+            gallery.className='beersheba-illustrations';
+            gallery.append(
+                makePopupIllustration('beersheba',{...original,
+                    ko:'야곱이 브엘세바를 떠나 하란으로 향합니다.',
+                    en:'Jacob leaves Beersheba for Haran.',verse:'27:41–45; 28:5, 10'}),
+                makePopupIllustration('esau-beersheba',{
+                    src:'popup-esau-beersheba.webp',w:1200,h:800,
+                    ko:'사냥에서 돌아온 에서가 이삭 앞에서 울며 자신도 축복해 달라고 애원합니다.',
+                    en:'Esau returns from hunting and weeps as he begs Isaac for a blessing.',verse:'27:30–41'})
+            );
+            container.append(gallery);
+            for(const lang of ['ko','en']){
+                const paragraph=document.createElement('p');
+                paragraph.lang=lang;
+                paragraph.textContent=original[lang]+' ('+(lang==='ko'?'창 ':'Gen ')+original.verse+')';
+                container.append(paragraph);
+            }
+            return container;
+        }
         function makeMamreIllustrations(){
             const original=popupIllustrations.hebron;
             const container=document.createElement('div');
@@ -744,7 +767,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const heading=firstRow.querySelector('strong');
             if(heading)heading.textContent=siteNumbers[key]+'. '+heading.textContent;
             let after=firstRow;
-            const figure=key==='hebron'?makeMamreIllustrations():makePopupIllustration(key);
+            const figure=key==='hebron'?makeMamreIllustrations():key==='beersheba'?makeBeershebaIllustrations():makePopupIllustration(key);
             if(figure){
                 const row=document.createElement('tr');const cell=document.createElement('td');
                 cell.colSpan=2;cell.appendChild(figure);row.appendChild(cell);firstRow.after(row);after=row;
