@@ -359,9 +359,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .esau-marker:hover {background:#7a1b16}
 .esau-marker:focus-visible {outline:3px solid #172033;outline-offset:2px}
 #legend .legend-route.dotted {border-top-style:dotted}
-#legend .legend-route.two-way:before, #legend .legend-route.two-way:after {content:'';position:absolute;top:-7px;width:8px;height:8px;border:solid var(--route-color);transform:rotate(45deg)}
-#legend .legend-route.two-way:before {left:1px;border-width:2px 2px 0 0}
-#legend .legend-route.two-way:after {right:1px;border-width:0 0 2px 2px}
+#legend .legend-route.two-way {width:29px}
+#legend .legend-route.two-way:before, #legend .legend-route.two-way:after {content:'';position:absolute;box-sizing:border-box;top:-5px;width:7px;height:7px;border:solid var(--route-color);transform:rotate(45deg)}
+#legend .legend-route.two-way:before {left:3px;border-width:2px 2px 0 0}
+#legend .legend-route.two-way:after {right:3px;border-width:0 0 2px 2px}
 #popup-content .esau-context {color:#87201a;font-weight:700}
 #popup-content, #popup-content table { font-size: 18px; }
 </style>
