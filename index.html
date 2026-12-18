@@ -379,9 +379,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             #popup-image-view p span {display:block}
             #popup-image-view p span + span {margin-top:4px}
         </style>
-        <title>야곱의 생애 여정 / Jacob's Life Journey</title>
+        <title>야곱과 에서의 여정 / The Journey of Jacob and Esau</title>
+        <meta name="description" content="창세기 속 야곱의 하란 여정과 에서의 세일 이주를 성경 지리 지도에서 따라갑니다. Follow Jacob’s journey to Haran and Esau’s move to Seir on this Genesis map. Jonathan&#x27;s Bible Geography.">
+        <link rel="canonical" href="https://ohguitar58.github.io/jacob-map/">
+        <style>
+            body { display:flex; flex-direction:column; }
+            #map { position:relative; min-height:0; height:auto; flex:1 1 0; }
+            #map .top-left-title { display:none; }
+            #map #top-left-container { width:100%; pointer-events:none; }
+            #map #top-left-container .ol-control { pointer-events:auto; }
+            .map-intro { padding:6px 12px; background:#f8fafc; color:#172033; border-bottom:1px solid #cbd5e1; }
+            .map-intro h1 { margin:0 0 3px; font-size:17px; font-weight:650; line-height:1.3; }
+            .map-intro p { margin:0; color:#334155; font-size:13px; line-height:1.4; }
+            .map-intro p > span { display:block; }
+        </style>
     </head>
     <body>
+        <header class="map-intro">
+            <h1><span lang="ko">야곱과 에서의 여정</span> / <span lang="en">The Journey of Jacob and Esau</span></h1>
+            <p><span lang="ko">창세기 속 야곱의 하란 여정과 에서의 세일 이주를 성경 지리 지도에서 따라갑니다.</span><span lang="en">Follow Jacob’s journey to Haran and Esau’s move to Seir on this Genesis map.</span></p>
+        </header>
         <div id="map">
             <div id="popup" class="ol-popup">
                 <a href="#" id="popup-closer" class="ol-popup-closer"></a>
