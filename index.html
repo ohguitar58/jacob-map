@@ -368,7 +368,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </style>
         <style>
             #popup-content .popup-image-zoom {display:block;width:100%;border:0;padding:0;background:transparent;text-align:left;cursor:zoom-in}
-            #popup-content .mamre-illustrations, #popup-content .beersheba-illustrations {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px}
+            #popup-content .mamre-illustrations, #popup-content .beersheba-illustrations, #popup-content .peniel-illustrations {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px}
             #popup-content .popup-image-zoom:focus-visible {outline:3px solid #174896;outline-offset:2px}
             #popup-image-view {box-sizing:border-box;width:max-content;max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:12px;margin:auto;overflow:auto;border:0;border-radius:12px;background:#fff;color:#17212b;box-shadow:0 12px 40px #0007;font:1rem/1.42 'Jacob KR',system-ui,sans-serif}
             #popup-image-view::backdrop {background:#06101ddb}
@@ -750,6 +750,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
             return container;
         }
+        function makePenielIllustrations(){
+            const original=popupIllustrations.peniel;
+            const container=document.createElement('div');
+            const gallery=document.createElement('div');
+            gallery.className='peniel-illustrations';
+            gallery.append(
+                makePopupIllustration('jacob-wrestling',{
+                    src:'popup-jacob-wrestling.webp',w:1000,h:563,
+                    ko:'얍복 나루에서 야곱이 동이 트도록 씨름합니다.',
+                    en:'At the ford of the Jabbok, Jacob wrestles until daybreak.',verse:'32:22–30'}),
+                makePopupIllustration('peniel',{...original,
+                    ko:'에서가 달려와 야곱을 끌어안고 두 형제가 함께 웁니다.',
+                    en:'Esau runs to embrace Jacob, and the brothers weep together.',verse:'33:4'})
+            );
+            container.append(gallery);
+            for(const lang of ['ko','en']){
+                const paragraph=document.createElement('p');
+                paragraph.lang=lang;
+                paragraph.textContent=original[lang]+' ('+(lang==='ko'?'창 ':'Gen ')+original.verse+')';
+                container.append(paragraph);
+            }
+            return container;
+        }
         function fitIllustratedPopup(){
             if(!phone.matches)requestAnimationFrame(()=>{
                 if(popupContent)overlayPopup.panIntoView({margin:24,animation:{duration:200}});
@@ -786,7 +809,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const heading=firstRow.querySelector('strong');
             if(heading)heading.textContent=siteNumbers[key]+'. '+heading.textContent;
             let after=firstRow;
-            const figure=key==='hebron'?makeMamreIllustrations():key==='beersheba'?makeBeershebaIllustrations():makePopupIllustration(key);
+            const figure=key==='hebron'?makeMamreIllustrations():key==='beersheba'?makeBeershebaIllustrations():key==='peniel'?makePenielIllustrations():makePopupIllustration(key);
             if(figure){
                 const row=document.createElement('tr');const cell=document.createElement('td');
                 cell.colSpan=2;cell.appendChild(figure);row.appendChild(cell);firstRow.after(row);after=row;
